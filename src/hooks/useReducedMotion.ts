@@ -1,0 +1,32 @@
+import { useEffect, useState } from 'react';
+
+// Detects system-level reduced motion preference and listens for changes
+export default function useReducedMotion(): boolean {
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const handleChange = () => setPrefersReducedMotion(mediaQuery.matches);
+    try {
+      mediaQuery.addEventListener('change', handleChange);
+    } catch {
+      // Safari fallback
+      mediaQuery.addListener(handleChange);
+    }
+    return () => {
+      try {
+        mediaQuery.removeEventListener('change', handleChange);
+      } catch {
+        mediaQuery.removeListener(handleChange);
+      }
+    };
+  }, []);
+
+  return prefersReducedMotion;
+}
+
+
