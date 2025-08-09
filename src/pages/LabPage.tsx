@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import { MinimalScene } from '../three/MinimalScene';
+import { HeroScene } from '../three/HeroScene';
 import Safe3D from '../components/Safe3D';
 import { ThreeToggleButton, useThreeToggle } from '../components/ThreeToggle';
 
@@ -31,12 +32,30 @@ const LabPage: React.FC = () => {
           <div className="h-[500px] w-full rounded-lg overflow-hidden border">
             {enabled ? (
               <Safe3D fallback={<div className="h-full w-full bg-gray-100 flex items-center justify-center">Fallback: 3D disabled or failed</div>}>
-                <MinimalScene />
+                <Suspense fallback={<div className="h-full w-full bg-gray-100 flex items-center justify-center">Loading 3D Scene…</div>}>
+                  <MinimalScene />
+                </Suspense>
               </Safe3D>
             ) : (
               <div className="h-full w-full bg-gray-100 flex items-center justify-center text-gray-600">Toggle 3D: Off</div>
             )}
           </div>
+        </div>
+
+        <div>
+          <h2 className="font-semibold mb-2">Hero Scene (GLTF Test)</h2>
+          <div className="h-[500px] w-full rounded-lg overflow-hidden border">
+            {enabled ? (
+              <Safe3D fallback={<div className="h-full w-full bg-gray-100 flex items-center justify-center">Fallback: 3D disabled or failed</div>}>
+                <Suspense fallback={<div className="h-full w-full bg-gray-100 flex items-center justify-center">Loading Hero Model…</div>}>
+                  <HeroScene />
+                </Suspense>
+              </Safe3D>
+            ) : (
+              <div className="h-full w-full bg-gray-100 flex items-center justify-center text-gray-600">Toggle 3D: Off</div>
+            )}
+          </div>
+          <p className="text-xs text-gray-500 mt-2">Place your GLB at <code>/public/models/hero.glb</code>.</p>
         </div>
       </section>
     </main>
